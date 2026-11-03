@@ -137,6 +137,7 @@ function FichaJugador({ isOpen, onClose, jugador }) {
               <MotionBox
                 w={{ base: '100%', md: '35%' }}
                 h={{ base: '35%', md: '100%' }}
+                flexShrink={isDT ? 0 : undefined}
                 position="relative"
                 overflow="hidden"
                 initial={isMobile ? {x: 0, opacity: 1} : {x: -100, opacity: 0}}
@@ -176,7 +177,7 @@ function FichaJugador({ isOpen, onClose, jugador }) {
 
               <MotionFlex
                 w={{ base: '100%', md: '60%' }}
-                h={{ base: '65%', md: '100%' }}
+                h={{ base: isDT ? 'auto' : '65%', md: '100%' }}
                 direction="column"
                 p={{ base: 4, md: 6}}
                 initial={isMobile ? { x: 0, opacity: 1 } : { x: 100, opacity: 0 }}
@@ -356,6 +357,7 @@ function FichaJugador({ isOpen, onClose, jugador }) {
                       gap={4}
                       pb={6}
                     >
+                      {!isDT && (
                       <Flex
                         gap={6}
                         mb={4}
@@ -406,6 +408,7 @@ function FichaJugador({ isOpen, onClose, jugador }) {
                           />
                           ) : null}
                       </Flex>
+                      )}
                       <Flex
                         flexDirection= 'column'
                         justifyContent='center'
@@ -423,9 +426,9 @@ function FichaJugador({ isOpen, onClose, jugador }) {
                           h="100%"                                                                    
                           >
                             <Flex
-                              className='estadisticas_mobile'
+                              className={isDT ? undefined : 'estadisticas_mobile'}
                               w="100%"
-                              h="110%"
+                              h={isDT ? 'auto' : '110%'}
                               flexDirection='column'
                               alignItems="space-between"
                               justifyContent="start"
@@ -502,21 +505,68 @@ function FichaJugador({ isOpen, onClose, jugador }) {
                             </Flex>
                             {!isDT && (
                             <Box
-                              className='cancha_position'
                               bg="whiteAlpha.50"
                               borderRadius="lg"
                               border="1px solid"
                               borderColor="whiteAlpha.200"
-                              w="92%"
-                              h="75%"
-                              mr={-3}
-                              transform="rotate(90deg)"
+                              w="38%"
+                              maxW="40"
+                              flexShrink={0}
+                              alignSelf="stretch"
+                              display="flex"
+                              alignItems="center"
+                              ml={3}
+                              p={2}
                             >
-                              <SoccerFieldPosition position={jugadorData.position} />
+                              <SoccerFieldPosition position={jugadorData.position} orientation="vertical" />
                             </Box>
                             )}
                           </Flex>
                           {isDT && <DTStats stats={jugadorData.statsDT} compact />}
+                          {isDT && (
+                          <Flex
+                            w="100%"
+                            align="center"
+                            justify="space-between"
+                            gap={3}
+                            bg="whiteAlpha.50"
+                            borderRadius="lg"
+                            p={4}
+                            border="1px solid"
+                            borderColor="whiteAlpha.200"
+                          >
+                            <Text fontSize="xs" color="orange.300" fontWeight="bold" textTransform="uppercase">
+                              Redes Sociales
+                            </Text>
+                            {hasRedes ? (
+                            <Flex gap={4}>
+                              { instagram ? (
+                              <Link href={`https://www.instagram.com/${instagram}`} isExternal aria-label="Instagram">
+                                <Icon as={FaInstagram} color="white" boxSize={4} transition="all 0.4s ease" _hover={{ color: 'orange.300' }} />
+                              </Link>
+                              ) : null}
+                              { tiktok ? (
+                              <Link href={`https://www.tiktok.com/${tiktok}`} isExternal aria-label="TikTok">
+                                <Icon as={FaTiktok} color="white" boxSize={4} transition="all 0.4s ease" _hover={{ color: 'orange.300' }} />
+                              </Link>
+                              ) : null}
+                              { twitter ? (
+                              <Link href={`https://twitter.com/${twitter}`} isExternal aria-label="X">
+                                <Icon as={FaXTwitter} color="white" boxSize={4} transition="all 0.4s ease" _hover={{ color: 'orange.300' }} />
+                              </Link>
+                              ) : null}
+                              { threads ? (
+                              <Link href={`https://www.threads.net/${threads}`} isExternal aria-label="Threads">
+                                <Icon as={FaThreads} color="white" boxSize={4} transition="all 0.4s ease" _hover={{ color: 'orange.300' }} />
+                              </Link>
+                              ) : null}
+                            </Flex>
+                            ) : (
+                            <Text fontSize="xs" color="whiteAlpha.500">Sin redes cargadas</Text>
+                            )}
+                          </Flex>
+                          )}
+                        {!isDT && (
                         <Flex
                             w="100%"
                             h="40%"
@@ -579,6 +629,7 @@ function FichaJugador({ isOpen, onClose, jugador }) {
                             </Flex>
                             </Flex>
                           </Flex>
+                        )}
                       </Flex>
                     </Flex>
                 ) : (
@@ -836,8 +887,9 @@ function FichaJugador({ isOpen, onClose, jugador }) {
                           border="1px solid"
                           borderColor="whiteAlpha.200"
                           transition={{ duration: 0.3 }}
-                          w="60%"
-                          h="150px"
+                          w={{ md: '90%', xl: '70%' }}
+                          maxW="md"
+                          p={3}
                         >
                           <SoccerFieldPosition position={jugadorData.position} />
                         </MotionBox>

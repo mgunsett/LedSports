@@ -14,7 +14,7 @@ const RECORD = [
 ];
 
 const SectionTitle = ({ children, aside }) => (
-  <Flex justify="space-between" align="baseline" mb={3}>
+  <Flex justify="space-between" align="baseline" wrap="wrap" columnGap={3} rowGap={1} mb={3}>
     <Text fontSize="xs" color="orange.300" fontWeight="bold" textTransform="uppercase">
       {children}
     </Text>
@@ -32,9 +32,18 @@ function DTStats({ stats, compact = false }) {
   const diferencia = golesFavor - golesContra;
   const promedio = (n) => (n / partidos).toFixed(2);
 
+  // En mobile (compact) las 3 columnas son angostas: etiquetas cortas para que no salten de línea
   const goles = [
-    { label: 'Goles a favor', value: golesFavor, sub: `${promedio(golesFavor)} por partido` },
-    { label: 'Goles en contra', value: golesContra, sub: `${promedio(golesContra)} por partido` },
+    {
+      label: compact ? 'A favor' : 'Goles a favor',
+      value: golesFavor,
+      sub: compact ? `prom. ${promedio(golesFavor)}` : `${promedio(golesFavor)} por partido`,
+    },
+    {
+      label: compact ? 'En contra' : 'Goles en contra',
+      value: golesContra,
+      sub: compact ? `prom. ${promedio(golesContra)}` : `${promedio(golesContra)} por partido`,
+    },
     { label: 'Diferencia', value: diferencia > 0 ? `+${diferencia}` : diferencia, sub: 'de gol', accent: true },
   ];
 
@@ -106,8 +115,22 @@ function DTStats({ stats, compact = false }) {
         <SectionTitle>Goles</SectionTitle>
         <Grid templateColumns="repeat(3, 1fr)" gap={2}>
           {goles.map((g) => (
-            <Box key={g.label} bg="whiteAlpha.50" borderRadius="md" px={3} py={3}>
-              <Text fontSize="2xs" color="whiteAlpha.700" textTransform="uppercase" letterSpacing="wider">
+            <Box
+              key={g.label}
+              bg="whiteAlpha.50"
+              borderRadius="md"
+              px={compact ? 2 : 3}
+              py={3}
+              minW={0}
+              textAlign={compact ? 'center' : 'left'}
+            >
+              <Text
+                fontSize="2xs"
+                color="whiteAlpha.700"
+                textTransform="uppercase"
+                letterSpacing={compact ? 'wide' : 'wider'}
+                noOfLines={1}
+              >
                 {g.label}
               </Text>
               <Text

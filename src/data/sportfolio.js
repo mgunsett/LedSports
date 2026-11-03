@@ -51,10 +51,10 @@ export const SPORTFOLIO_CASES = [
   {
     name: "Cain Fara",
     club: "Universitario de Deportes · Perú",
-    url: "https://cainfara.vercel.app",
+    url: "https://cainfara.com",
     linkLabel: "Ver web",
     layout: "browser",
-    shots: [{ src: cainHero, alt: "Inicio de la web de Cain Fara", bar: "cainfara.vercel.app" }],
+    shots: [{ src: cainHero, alt: "Inicio de la web de Cain Fara", bar: "cainfara.com" }],
     points: ["Portada con identidad propia", "Estadísticas, videos y galería", "Sección de prensa"],
   },
 ];

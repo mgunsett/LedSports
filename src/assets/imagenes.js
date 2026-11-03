@@ -53,6 +53,7 @@ import jugador_alonso from "@/assets/jugadores/jugador_alonso.webp";
 import tecnico_pellerano from "@/assets/tecnicos/tecnico_pellerano.webp";
 import tecnico_cpellerano from "@/assets/tecnicos/tecnico_cpellerano.webp";
 import tecnico_rondelli from "@/assets/tecnicos/tecnico_rondelli.webp";
+import tecnico_rgonzalez from "@/assets/tecnicos/tecnico_rgonzalez.webp";
 import jugador_pedroramirez from "@/assets/jugadores/jugador_pedroramirez.webp";
 import jugador_ramirogonzalez from "@/assets/jugadores/jugador_ramirogonzalez.webp";
 import jugador_juangarcia from "@/assets/jugadores/jugador_juangarcia.webp";
@@ -65,6 +66,7 @@ import jugador_agustinjara from "@/assets/jugadores/jugador_agustinjara.webp";
 import jugador_graneros from "@/assets/jugadores/jugador_graneros.webp";
 import jugador_valverde from "@/assets/jugadores/jugador_valverde.webp";
 import jugador_moreno from "@/assets/jugadores/jugador_moreno.webp";
+import jugador_petruchi from "@/assets/jugadores/jugador_petruchi.webp";
 import escudo_venados from "@/assets/escudos/escudo_venados.webp";
 import escudo_spameliano from "@/assets/escudos/escudo_spameliano.webp";
 import escudo_racing1 from "@/assets/escudos/escudo_racing1.webp";
@@ -229,6 +231,17 @@ import escudo_atleticomarte from "@/assets/escudos/escudo_atleticomarte.webp";
 import escudo_adrjicaral from "@/assets/escudos/escudo_adrjicaral.webp";
 import escudo_nacionalparaguay from "@/assets/escudos/escudo_nacionalparaguay.webp";
 import escudo_olimpo from "@/assets/escudos/escudo_olimpo.webp";
+import escudo_alahly from "@/assets/escudos/escudo_alahly.webp";
+import escudo_realespana from "@/assets/escudos/escudo_realespana.webp";
+import escudo_armenio from "@/assets/escudos/escudo_armenio.webp";
+import escudo_douglashaig from "@/assets/escudos/escudo_douglashaig.webp";
+import escudo_deportivomoron from "@/assets/escudos/escudo_deportivomoron.webp";
+import escudo_monagas from "@/assets/escudos/escudo_monagas.webp";
+import escudo_tristansuarez from "@/assets/escudos/escudo_tristansuarez.webp";
+import escudo_guairena from "@/assets/escudos/escudo_guairena.webp";
+import escudo_justojosedeurquiza from "@/assets/escudos/escudo_justojosedeurquiza.webp";
+import escudo_atlasarg from "@/assets/escudos/escudo_atlasarg.webp";
+import escudo_johor from "@/assets/escudos/escudo_johor.webp";
 import escudo_riestra from "@/assets/escudos/escudo_riestra.webp";
 import escudo_everton from "@/assets/escudos/escudo_everton.webp";
 import escudo_unionespanola from "@/assets/escudos/escudo_unionespanola.webp";
@@ -308,7 +321,7 @@ import escudo_bucaramanga from "@/assets/escudos/escudo_bucaramanga.webp";
 import escudo_tigresfc from "@/assets/escudos/escudo_tigresfc.webp";
 import escudo_santafe from "@/assets/escudos/escudo_santafe.webp";
 import escudo_envigado from "@/assets/escudos/escudo_envigado.webp";
-import descarga from "@/assets/documentos/descarga.pdf";
+
 
 
 export const JUGADORES = {
@@ -330,7 +343,6 @@ export const JUGADORES = {
     flores: jugador_flores,
     obando: jugador_obando,
     castet: jugador_castet,
-    moreno: jugador_moreno,
     blando: jugador_blando,
     zuliani: jugador_zuliani,
     funez: jugador_funez,
@@ -339,6 +351,8 @@ export const JUGADORES = {
     ferrero: jugador_ferrero,
     verges: jugador_verges,
     ojeda: jugador_ojeda,
+    moreno: jugador_moreno,
+    petruchi: jugador_petruchi,
     henry: jugador_henry,
     alonso: jugador_alonso,
     pedroramirez: jugador_pedroramirez,
@@ -382,9 +396,10 @@ export const TECNICOS = {
     pellerano: tecnico_pellerano,
     cpellerano: tecnico_cpellerano,
     rondelli: tecnico_rondelli,
+    rgonzalez: tecnico_rgonzalez,
 };
 
-export const FICHAS ={ descarga: descarga };
+export const FICHAS ={};
 
 export const ESCUDOS = {    
     acassuso: escudo_acassuso,
@@ -539,6 +554,17 @@ export const ESCUDOS = {
     adrjicaral: escudo_adrjicaral,
     nacionalparaguay: escudo_nacionalparaguay,
     olimpo: escudo_olimpo,
+    alahly: escudo_alahly,
+    realespana: escudo_realespana,
+    armenio: escudo_armenio,
+    douglashaig: escudo_douglashaig,
+    deportivomoron: escudo_deportivomoron,
+    monagas: escudo_monagas,
+    tristansuarez: escudo_tristansuarez,
+    guairena: escudo_guairena,
+    justojosedeurquiza: escudo_justojosedeurquiza,
+    atlasarg: escudo_atlasarg,
+    johor: escudo_johor,
     mont: escudo_mont,
     miamifc: escudo_miamifc,
     miamiunited: escudo_miamiunited,

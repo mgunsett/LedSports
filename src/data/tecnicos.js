@@ -100,4 +100,24 @@ export const tecnicos = [
       { logo: ESCUDOS.velez, name: "Vélez Sarsfield", years: "2010-2017 (Juveniles)", trophies: [] },
     ],
   },
+  {
+    dt: true,
+    img: TECNICOS.rgonzalez,
+    name: 'Ramiro Gonzalez',
+    Firstname: 'Ramiro',
+    Lastname: 'Gonzalez Salas',
+    birthDate: '25/04/1989 (37)',
+    country: 'Argentina',
+    instagram: 'ramirogonzalez.dt',
+    club: 'Atlético Tucumán (Reserva)',
+    partidos: 32,
+    debutDT: '2026',
+    statsDT: { partidos: 32, ganados: 12, empatados: 6, perdidos: 14 },
+    clubLogoActual: [
+      { logo: ESCUDOS.atleticotucuman, name: "Atlético Tucumán (Reserva)", years: "2026- Actualidad", datoInfo: "Debút en Primera como DT interino vs Racing", trophies: [] },
+    ],
+    trayectoria: [
+      { logo: ESCUDOS.johor, name: "Johor Darul Ta'zim", years: "2021-2024 (Asistente)", trophies: [{ name: "Supercopa de Malasia 2021" }, { name: "Supercopa de Malasia 2022" }] },
+    ],
+  },
 ];

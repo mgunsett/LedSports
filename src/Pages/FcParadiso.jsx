@@ -1,4 +1,5 @@
-import { Box, Flex, Grid, Heading, Image, Text, keyframes } from "@chakra-ui/react";
+import { Box, Flex, Grid, Heading, Image, Text } from "@chakra-ui/react";
+import { keyframes } from "@emotion/react";
 import { motion } from "framer-motion";
 import { BsChevronDoubleDown } from "react-icons/bs";
 import Contact from "@/components/common/Contact";

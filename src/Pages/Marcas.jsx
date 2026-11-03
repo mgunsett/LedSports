@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link as RouterLink } from "react-router-dom";
-import { Box, Flex, Grid, Heading, Image, Text, keyframes } from "@chakra-ui/react";
+import { Box, Flex, Grid, Heading, Image, Text } from "@chakra-ui/react";
+import { keyframes } from "@emotion/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { BsChevronDoubleDown } from "react-icons/bs";
 import { brands } from "@/data/jugadores";
