@@ -1,0 +1,13 @@
+# Panel de LED Sports: las direcciones internas (/panel/login,
+# /panel/jugador/…) las resuelve el panel, no la web.
+RewriteEngine On
+RewriteBase /panel/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.html [L]
+
+# Fuera de los buscadores y sin poder incrustarse en otras páginas.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set X-Frame-Options "DENY"
+  Header set Cache-Control "no-cache"
+</IfModule>
