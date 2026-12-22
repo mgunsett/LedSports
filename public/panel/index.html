@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  Entrada del panel de LED Sports en ledsportsmarketing.com/panel.
+  Acá no hay código del panel: se carga desde su sitio de Netlify (repo
+  panel_resultados), así cada actualización del panel se ve sola, sin
+  volver a subir esta web. El .htaccess de esta carpeta hace que también
+  anden las direcciones internas (/panel/login, /panel/jugador/…).
+-->
+<html lang="es" data-panel-base="/panel">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>LED Sports | Panel</title>
+    <link rel="icon" href="https://panel-resultados.netlify.app/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=DM+Serif+Display&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" crossorigin href="https://panel-resultados.netlify.app/assets/panel.css" />
+    <script type="module" crossorigin src="https://panel-resultados.netlify.app/assets/panel.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
